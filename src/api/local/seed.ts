@@ -13,6 +13,9 @@ import { daysAgo, daysAhead, todayISO, uid } from '@/domain/format'
 import { withinGeography } from '@/api/local/scope'
 
 export const LOCAL_WORKSPACE_PASSWORD = 'Setu@2026'
+export const DEMO_EMAIL = 'test@test.com'
+export const DEMO_PASSWORD = '1234'
+export const DEMO_PASSWORD_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'
 
 interface CentreSeed {
   id: string
@@ -136,6 +139,16 @@ export function createSeed(passwordHash: string): Database {
   })
 
   const users: UserAccount[] = [
+    {
+      id: 'usr-test',
+      name: 'Test User',
+      email: DEMO_EMAIL,
+      role: 'director',
+      phone: '9810000099',
+      designation: 'Director',
+      passwordHash: DEMO_PASSWORD_HASH,
+      active: true,
+    },
     user({ id: 'usr-anand', name: 'Anand Mishra', email: 'anand.mishra@swarved.org', role: 'super_admin', phone: '9810000001', designation: 'Super Administrator' }),
     user({ id: 'usr-meera', name: 'Meera Tiwari', email: 'meera.tiwari@swarved.org', role: 'trust_member', phone: '9810000002', designation: 'Trust Member' }),
     user({ id: 'usr-rajesh', name: 'Rajesh Pandey', email: 'rajesh.pandey@swarved.org', role: 'director', phone: '9810000003', designation: 'Director' }),

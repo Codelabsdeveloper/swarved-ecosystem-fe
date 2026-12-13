@@ -1,5 +1,5 @@
 import { matchesPlace, withinGeography, effectivePlace, isNational } from '@/api/local/scope'
-import { createSeed, LOCAL_WORKSPACE_PASSWORD } from '@/api/local/seed'
+import { createSeed, DEMO_EMAIL, DEMO_PASSWORD_HASH, LOCAL_WORKSPACE_PASSWORD } from '@/api/local/seed'
 import { ApiError, parseInput } from '@/domain/errors'
 import {
   daySpan,
@@ -123,12 +123,28 @@ export class LocalInstitutionApi {
 
   private async bootstrap() {
     const existing = readStorage()
-    if (existing) {
-      this.db = existing
+    this.db = existing ?? createSeed(await sha256(LOCAL_WORKSPACE_PASSWORD))
+    this.ensureDemoLogin()
+    this.persist()
+  }
+
+  private ensureDemoLogin() {
+    const account = this.db.users.find((item) => item.email.toLowerCase() === DEMO_EMAIL)
+    if (account) {
+      account.passwordHash = DEMO_PASSWORD_HASH
+      account.active = true
       return
     }
-    this.db = createSeed(await sha256(LOCAL_WORKSPACE_PASSWORD))
-    this.persist()
+    this.db.users.unshift({
+      id: 'usr-test',
+      name: 'Test User',
+      email: DEMO_EMAIL,
+      role: 'director',
+      phone: '9810000099',
+      designation: 'Director',
+      passwordHash: DEMO_PASSWORD_HASH,
+      active: true,
+    })
   }
 
   private async gate() {

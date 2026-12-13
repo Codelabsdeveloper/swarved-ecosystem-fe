@@ -2,8 +2,8 @@ import { Alert, Box, Button, Collapse, Divider, Stack, TextField, Typography } f
 import { useState } from 'react'
 import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { api } from '@/api/instance'
-import { LOCAL_WORKSPACE_PASSWORD } from '@/api/local/seed'
+import { api, dataSource } from '@/api/instance'
+import { DEMO_EMAIL, DEMO_PASSWORD, LOCAL_WORKSPACE_PASSWORD } from '@/api/local/seed'
 import { useAuth } from '@/auth/AuthProvider'
 import { BrandMark } from '@/components/ui'
 import { ApiError } from '@/domain/errors'
@@ -40,7 +40,7 @@ export function LoginPage() {
     }
   }
 
-  const primary = (accounts.data ?? []).filter((item) => item.role !== 'local_centre_coordinator' || item.email.startsWith('neha'))
+  const primary = (accounts.data ?? []).filter((item) => item.email !== DEMO_EMAIL && (item.role !== 'local_centre_coordinator' || item.email.startsWith('neha')))
   const centres = (accounts.data ?? []).filter((item) => item.role === 'local_centre_coordinator' && !item.email.startsWith('neha'))
 
   return (
@@ -73,6 +73,11 @@ export function LoginPage() {
           <TextField label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
           <Button type="submit" variant="contained" size="large" loading={pending}>Sign in</Button>
         </Stack>
+        {dataSource === 'local' ? (
+          <Button color="inherit" sx={{ mt: 1.5, alignSelf: 'flex-start' }} onClick={() => void submit(DEMO_EMAIL, DEMO_PASSWORD)}>
+            Use {DEMO_EMAIL} / {DEMO_PASSWORD}
+          </Button>
+        ) : null}
         <Button component={RouterLink} to="/register" sx={{ mt: 2, alignSelf: 'flex-start', color: colors.orange }}>Register as a follower</Button>
         {import.meta.env.DEV ? (
           <Box sx={{ mt: 4 }}>

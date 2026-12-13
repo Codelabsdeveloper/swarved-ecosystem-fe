@@ -45,8 +45,11 @@ In development, the sign-in page lists workspace accounts. Every seeded account 
 
 Primary accounts:
 
+A separate sign-in is `test@test.com` with password `1234`. That account is a Director.
+
 | Email | Role |
 | --- | --- |
+| test@test.com | Director (`1234`) |
 | anand.mishra@swarved.org | Super Administrator |
 | meera.tiwari@swarved.org | Trust Member |
 | rajesh.pandey@swarved.org | Director |
