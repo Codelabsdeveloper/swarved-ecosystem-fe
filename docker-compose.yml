@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_DATA_SOURCE: ${VITE_DATA_SOURCE:-local}
+        VITE_FRAPPE_URL: ${VITE_FRAPPE_URL:-}
+        VITE_FRAPPE_API_KEY: ${VITE_FRAPPE_API_KEY:-}
+        VITE_FRAPPE_API_SECRET: ${VITE_FRAPPE_API_SECRET:-}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
